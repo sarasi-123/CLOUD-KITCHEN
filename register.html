@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section class="section">
+    <h1>Create an Account</h1>
+
+    <form id="registerForm">
+        <label>Full Name</label>
+        <input type="text" id="name" required>
+
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Password</label>
+        <input type="password" id="password" minlength="6" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="registerMessage"></p>
+</section>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    const email = document.getElementById("email").value;
+
+    if (users.some(user => user.email === email)) {
+        document.getElementById("registerMessage").textContent =
+            "This email is already registered.";
+        return;
+    }
+
+    users.push({
+        name: document.getElementById("name").value,
+        email: email,
+        password: document.getElementById("password").value
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    document.getElementById("registerMessage").textContent =
+        "Registration successful!";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
