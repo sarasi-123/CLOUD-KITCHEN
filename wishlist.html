@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wishlist | CLOUD KITCHEN</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="logo">CLOUD KITCHEN</div></header>
+
+<section class="section">
+    <h1>My Wishlist</h1>
+    <div id="wishlist"></div>
+</section>
+
+<script src="js/products.js"></script>
+<script>
+const wishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
+const container = document.getElementById("wishlist");
+
+if (!wishlist.length) {
+    container.textContent = "Your wishlist is empty.";
+}
+
+wishlist.forEach(id => {
+    const product = products.find(p => p.id === id);
+    if (product) {
+        const item = document.createElement("p");
+        item.textContent = product.name + " - Rs. " + product.price;
+        container.appendChild(item);
+    }
+});
+</script>
+</body>
+</html>
