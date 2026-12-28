@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Cakes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">CLOUD KITCHEN</div>
+    <nav><a href="index.html">Home</a></nav>
+</header>
+
+<section class="section">
+    <h1>Order Your Custom Cake</h1>
+
+    <form id="cakeForm">
+        <label>Your Name</label>
+        <input type="text" required>
+
+        <label>Phone Number</label>
+        <input type="tel" required>
+
+        <label>Cake Flavour</label>
+        <select required>
+            <option value="">Select Flavour</option>
+            <option>Chocolate</option>
+            <option>Vanilla</option>
+            <option>Red Velvet</option>
+            <option>Butter Cake</option>
+        </select>
+
+        <label>Cake Size</label>
+        <select required>
+            <option value="">Select Size</option>
+            <option>1 kg</option>
+            <option>2 kg</option>
+            <option>3 kg</option>
+        </select>
+
+        <label>Special Design Details</label>
+        <textarea placeholder="Describe your cake design"></textarea>
+
+        <label>Required Date</label>
+        <input type="date" required>
+
+        <button type="submit">Submit Cake Request</button>
+    </form>
+
+    <p id="cakeMessage"></p>
+</section>
+
+<script>
+document.getElementById("cakeForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const request = {
+        details: Array.from(this.querySelectorAll("input, select, textarea"))
+            .map(field => field.value),
+        submitted: new Date().toLocaleString()
+    };
+
+    const requests = JSON.parse(
+        localStorage.getItem("cakeRequests") || "[]"
+    );
+
+    requests.push(request);
+    localStorage.setItem("cakeRequests", JSON.stringify(requests));
+
+    document.getElementById("cakeMessage").textContent =
+        "Your custom cake request has been submitted!";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
