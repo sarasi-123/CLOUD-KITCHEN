@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders | CLOUD KITCHEN</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="logo">CLOUD KITCHEN</div></header>
+
+<section class="section">
+    <h1>My Orders</h1>
+    <div id="orders"></div>
+</section>
+
+<script>
+const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+const container = document.getElementById("orders");
+
+if (!orders.length) {
+    container.textContent = "No orders found.";
+}
+
+orders.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Order #" + order.id;
+
+    const customer = document.createElement("p");
+    customer.textContent = "Customer: " + order.name;
+
+    const date = document.createElement("p");
+    date.textContent = "Date: " + order.date;
+
+    const status = document.createElement("p");
+    status.textContent = "Status: Received";
+
+    card.append(heading, customer, date, status);
+    container.appendChild(card);
+});
+</script>
+</body>
+</html>
